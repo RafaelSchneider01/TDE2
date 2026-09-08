@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage"
+             >
+    <VerticalStackLayout Padding="30" Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+        <Label Text="MathGame" FontSize="20" HorizontalOptions="Center"/>
+        <Button Text="Jogar - Fácil" Clicked="BtnEasy_Clicked" WidthRequest="200"/>
+        <Button Text="Jogar - Médio" Clicked="BtnMedium_Clicked" WidthRequest="200"/>
+        <Button Text="Jogar - Difícil" Clicked="BtnHard_Clicked" WidthRequest="200"/>
+        
+        <Label Text="Operações" FontSize="20" HorizontalOptions="Center"/>
+        
+        <HorizontalStackLayout>
+            <CheckBox x:Name="cbAddition" IsChecked="True"/>
+            <Label Text="Adição" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <CheckBox x:Name="cbSubtraction" IsChecked="True"/>
+            <Label Text="Subtração" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        
+        <HorizontalStackLayout>
+            <CheckBox x:Name="cbMultiplication" IsChecked="True"/>
+            <Label Text="Multiplicação" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <CheckBox x:Name="cbDivision" IsChecked="True"/>
+            <Label Text="Divisão" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+
+    </VerticalStackLayout>
+
+</ContentPage>
