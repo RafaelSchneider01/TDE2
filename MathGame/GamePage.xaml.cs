@@ -97,6 +97,10 @@ namespace MathGame
         {
             if (currentQuestion == 0 || currentQuestion > MaxQuestions) return;
 
+            // desabilita imediatamente para evitar múltiplos cliques até a próxima pergunta
+            btOK.IsEnabled = false;
+            txR.IsEnabled = false;
+
             StopTimer();
 
             float fResult = 0.0f;
@@ -107,7 +111,10 @@ namespace MathGame
             catch (Exception)
             {
                 await DisplayAlertAsync("ERRO", "Digite um número válido!", "OK");
-                StartTimer(); // reinicia o cronômetro se o usuário errou a entrada
+                // reinicia o cronômetro e reabilita entrada enquanto a mesma pergunta ainda está ativa
+                StartTimer();
+                btOK.IsEnabled = true;
+                txR.IsEnabled = true;
                 return;
             }
 
@@ -117,7 +124,6 @@ namespace MathGame
                 lbAcertou.Text = $"Acertos: {iAcertouCount}";
                 imR.Source = "win.png";
 
-                // cálculo: 1 ponto por segundo restante + adicional estático por dificuldade
                 int extraDifficulty = DifficultyExtra[Math.Clamp(iDificuldade, 0, DifficultyExtra.Length - 1)];
                 int secondsBonus = Math.Max(0, secondsRemaining);
                 int gained = extraDifficulty + secondsBonus;
@@ -145,7 +151,7 @@ namespace MathGame
             }
 
             imR.Source = "question.png";
-            GerarJogo();
+            GerarJogo(); // aqui o botão será reabilitado
         }
 
         async Task ClearLastGainAsync()
@@ -172,6 +178,11 @@ namespace MathGame
                     if (secondsRemaining <= 0)
                     {
                         StopTimer();
+
+                        // desabilita botão/entrada ao expirar o tempo
+                        btOK.IsEnabled = false;
+                        txR.IsEnabled = false;
+
                         // timeout: conta como erro (sem pontos)
                         iErrouCount++;
                         lbErrou.Text = $"Erros: {iErrouCount}";
@@ -187,7 +198,7 @@ namespace MathGame
                         }
 
                         imR.Source = "question.png";
-                        GerarJogo();
+                        GerarJogo(); // reabilita botão
                     }
                 });
             };
